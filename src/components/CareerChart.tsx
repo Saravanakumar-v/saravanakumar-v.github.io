@@ -77,15 +77,17 @@ export default function CareerChart() {
             {milestones.map((m, i) => {
               const px = x(tOf(m)), py = y(m.level)
               const last = i === milestones.length - 1
-              const ax = px + 12
-              const ty = last ? py + 30 : py - 32
+              // The latest milestone is labelled to the left, so it clears the rising line and the label before it.
+              const ax = last ? px - 12 : px + 12
+              const anchor = last ? 'end' : 'start'
+              const ty = py - 32
               return (
                 <g key={m.title}>
                   <circle cx={px} cy={py} r={6} fill={BG} stroke={SKY} strokeWidth={3} />
                   {!narrow && (
                     <>
-                      <text x={ax} y={ty} fill="#fff">{m.title}</text>
-                      <text x={ax} y={ty + 18} fill={MUTE} style={{ fontWeight: 400 }}>{m.sub}</text>
+                      <text x={ax} y={ty} fill="#fff" textAnchor={anchor}>{m.title}</text>
+                      <text x={ax} y={ty + 18} fill={MUTE} textAnchor={anchor} style={{ fontWeight: 400 }}>{m.sub}</text>
                     </>
                   )}
                 </g>
